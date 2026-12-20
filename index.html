@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Happy x Xiu · Votação · Fight Amador</title>
+<title>Happy x Xiu · Votação · Rinha de Bagres</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap');
 :root{--red:#ed292f;--blue:#2f6bff;--bg:#101112;--panel:#191b1d;--line:#303235;--muted:#a0a1a5;--text:#f6f5f2}
@@ -21,7 +21,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* Cabeçalho (igual ao protótipo) */
 .header{height:78px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;background:#101112;position:relative;z-index:5}
 .brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:2px}
-.brand small{display:block;font-size:11px;letter-spacing:3.2px;margin-top:4px}
+.brand-text b{display:block;font-family:'Barlow Condensed',Impact,sans-serif;font-size:34px;font-weight:800;font-style:italic;letter-spacing:.5px;text-transform:uppercase;line-height:.95}
+.brand-text small{display:block;font-size:12px;font-weight:600;letter-spacing:1.2px;color:#a0a1a5;margin-top:3px}
 .brand-mark{font-family:'Barlow Condensed',Impact,sans-serif;font-size:44px;letter-spacing:-4px;font-style:italic}
 .brand-mark>span{color:var(--red);font-size:40px;margin-left:1px}
 .header nav{display:flex;gap:30px;font-size:14px;font-weight:600;color:#cbcbce}
@@ -119,6 +120,7 @@ h1 em{font-style:italic;color:var(--red)}
 .ticker{height:58px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;gap:22px;overflow:hidden;white-space:nowrap;padding:0 4%;font-family:'Barlow Condensed',Impact,sans-serif;font-size:18px;font-weight:600;letter-spacing:1.5px}
 .ticker b{color:var(--red);font-size:23px}
 footer{padding:28px 5% 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#76787c;font-size:12px;letter-spacing:1px}
+footer b{font-weight:inherit;text-transform:uppercase}
 .link-btn{background:none;border:0;border-bottom:1px solid #ffffff30;padding:4px 0;color:#9a9ca0;font-size:12px;letter-spacing:1px}
 .link-btn:hover{color:#fff}
 
@@ -170,7 +172,7 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
 }
 @media (max-width:640px){
   .header nav{display:none}
-  .brand-mark{font-size:36px}.brand{font-size:13px}
+  .brand-mark{font-size:36px}.brand-text b{font-size:24px}.brand-text small{font-size:10px}
   .arena{grid-template-columns:1fr 1fr;gap:12px}
   .vs{display:none}
   .nameplate{left:12px;right:12px;bottom:12px}
@@ -192,8 +194,8 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
 
 <header class="header">
   <a class="brand" href="#">
-    <span class="brand-mark">F<span>A</span></span>
-    <span>FIGHT AMADOR<small>BRASIL</small></span>
+    <span class="brand-mark">R<span>B</span></span>
+    <span class="brand-text"><b data-t="brandTitle"></b><small data-t="brandSub"></small></span>
   </a>
   <nav><a href="#arena">Votação</a><a href="#feed">Últimos votos</a></nav>
   <span class="live" id="live"><i></i><span id="liveText">VOTAÇÃO ABERTA</span></span>
@@ -268,11 +270,11 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
 </section>
 
 <div class="ticker" aria-hidden="true">
-  <span data-t="happy.name"></span><b>✱</b><span>MMA AMADOR</span><b>✱</b><span>QUEM LEVA?</span><b>✱</b><span>FIGHT AMADOR BRASIL</span><b>✱</b><span data-t="xiu.name"></span>
+  <span data-t="happy.name"></span><b>✱</b><span>QUEM LEVA?</span><b>✱</b><span>BAGRES FIGHT</span><b>✱</b><span data-t="xiu.name"></span>
 </div>
 
 <footer>
-  <span>FIGHT AMADOR BRASIL · VOTAÇÃO ENTRE AMIGOS</span>
+  <span><b data-t="brandTitle"></b> · VOTAÇÃO ENTRE AMIGOS</span>
   <button class="link-btn" id="adminBtn" type="button">Área do administrador</button>
 </footer>
 
@@ -316,6 +318,10 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   <label class="switch"><input type="checkbox" id="aOpen"> Votação aberta</label>
 
   <h3>Textos da página</h3>
+  <div class="row">
+    <div><label for="aBrand">Nome do evento (topo)</label><input class="field" id="aBrand" maxlength="40"></div>
+    <div><label for="aBrandSub">Subtítulo do evento</label><input class="field" id="aBrandSub" maxlength="60"></div>
+  </div>
   <label for="aEyebrow">Frase pequena (topo)</label><input class="field" id="aEyebrow" maxlength="80">
   <div class="row">
     <div><label for="aTitle1">Título (branco)</label><input class="field" id="aTitle1" maxlength="40"></div>
@@ -369,11 +375,13 @@ const FIREBASE_CONFIG = {
 const FIGHTERS = ['happy', 'xiu'];
 const DEFAULTS = {
   open: true,
-  eyebrow: 'O seu cenário. A sua arena.',
+  brandTitle: 'Rinha de Bagres',
+  brandSub: 'By: Matadores do Sellado',
+  eyebrow: 'Por todo um Discord!',
   title1: 'Quem leva',
   title2: 'essa?',
   description: 'Happy contra Xiu. Escolha seu lado e acompanhe a votação ao vivo.',
-  info: 'Confronto amador · data a definir',
+  info: 'Data: um dia · Hora: em algum momento',
   happy: { name: 'Happy', nick: 'O sorriso perigoso', stats: 'Idade: 24\nAltura: 1,78 m\nPeso: 77 kg\nCartel: 3-1\nEstilo: Muay Thai\nGolpe favorito: Chute alto' },
   xiu:   { name: 'Xiu',   nick: 'Silêncio no ringue', stats: 'Idade: 22\nAltura: 1,74 m\nPeso: 76 kg\nCartel: 2-0\nEstilo: Jiu-jítsu\nGolpe favorito: Mata-leão' }
 };
@@ -577,7 +585,7 @@ function renderText() {
   const open = settings.open !== false;
   $('#live').classList.toggle('closed', !open);
   $('#liveText').textContent = open ? 'VOTAÇÃO ABERTA' : 'VOTAÇÃO ENCERRADA';
-  document.title = `${settings.happy.name} x ${settings.xiu.name} · Votação · Fight Amador`;
+  document.title = `${settings.happy.name} x ${settings.xiu.name} · Votação · ${settings.brandTitle}`;
   renderButtons();
 }
 
@@ -692,6 +700,7 @@ $('#closeDrawer').addEventListener('click', closeDrawer);
 function fillForm() {
   const s = settings;
   $('#aOpen').checked = s.open !== false;
+  $('#aBrand').value = s.brandTitle; $('#aBrandSub').value = s.brandSub;
   $('#aEyebrow').value = s.eyebrow; $('#aTitle1').value = s.title1; $('#aTitle2').value = s.title2;
   $('#aDesc').value = s.description; $('#aInfo').value = s.info;
   $('#aHName').value = s.happy.name; $('#aHNick').value = s.happy.nick; $('#aHStats').value = s.happy.stats;
@@ -701,6 +710,7 @@ function readForm() {
   const t = (id, max) => $(id).value.trim().slice(0, max);
   return {
     open: $('#aOpen').checked,
+    brandTitle: t('#aBrand', 40) || 'Rinha de Bagres', brandSub: t('#aBrandSub', 60),
     eyebrow: t('#aEyebrow', 80), title1: t('#aTitle1', 40), title2: t('#aTitle2', 40),
     description: t('#aDesc', 400), info: t('#aInfo', 120),
     happy: { name: t('#aHName', 24) || 'Happy', nick: t('#aHNick', 40), stats: t('#aHStats', 600) },
