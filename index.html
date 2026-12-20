@@ -64,12 +64,12 @@ h1 em{font-style:italic;color:var(--red)}
 /* Arena: cartas + VS + últimos votos */
 .arena{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 300px;gap:22px;align-items:start}
 .fighter{display:flex;flex-direction:column;gap:14px}
-.card{all:unset;display:block;cursor:pointer;perspective:1400px;aspect-ratio:4/5;width:100%}
+.card{all:unset;display:block;cursor:pointer;perspective:1400px;aspect-ratio:3/4;width:100%}
 .card:focus-visible{outline:3px solid #ffac72;outline-offset:4px}
 .card-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.9,.3,1.05);transform-style:preserve-3d}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #ffffff22;overflow:hidden;background:var(--panel)}
-.front .photo{position:absolute;inset:0;background:#222 center/cover no-repeat;transition:transform .5s}
+.front .photo{position:absolute;inset:0;background:#222 center top/cover no-repeat;transition:transform .5s}
 .card:hover .front .photo{transform:scale(1.04)}
 .front .photo.empty{display:flex;align-items:center;justify-content:center;color:#55575b;font-size:13px;letter-spacing:2px;font-weight:700;background:repeating-linear-gradient(135deg,#1b1d1f 0 14px,#1f2124 14px 28px)}
 .front:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0c0df2 0%,#0b0c0d80 28%,transparent 55%)}
@@ -376,7 +376,7 @@ const FIGHTERS = ['happy', 'xiu'];
 const DEFAULTS = {
   open: true,
   brandTitle: 'Rinha de Bagres',
-  brandSub: 'By: Matadores do Sellado',
+  brandSub: 'Matadores do Cerrado',
   eyebrow: 'Por todo um Discord!',
   title1: 'Quem leva',
   title2: 'essa?',
