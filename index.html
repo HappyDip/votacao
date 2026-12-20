@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Happy x Xiu · Votação · Rinha de Bagres</title>
+<title>Votação · Rinha de Bagres</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap');
 :root{--red:#ed292f;--blue:#2f6bff;--bg:#101112;--panel:#191b1d;--line:#303235;--muted:#a0a1a5;--text:#f6f5f2}
@@ -187,6 +187,73 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   footer{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== Várias lutas ===== */
+.fight-info{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.fight-info .info{margin:0}
+.tag{font-size:11px;font-weight:800;letter-spacing:1.6px;padding:6px 10px;text-transform:uppercase;border:1px solid #5f6062}
+.tag.open{border-color:#2fbf71;color:#6fe3a2}
+.tag.closed{border-color:#5f6062;color:#a0a1a5}
+.tag.result{background:var(--red);border-color:var(--red);color:#fff}
+.fighter .card{position:relative}
+.win-badge{display:none;position:absolute;z-index:5;left:50%;top:-14px;transform:translateX(-50%);background:#f2c94c;color:#101112;font-weight:900;font-size:13px;letter-spacing:2px;padding:7px 16px;box-shadow:0 6px 20px #0008;white-space:nowrap}
+.fighter.winner .win-badge{display:block}
+.fighter.winner .face{border-color:#f2c94c;box-shadow:0 0 0 2px #f2c94c inset}
+.fighter.loser .front .photo{filter:grayscale(1) brightness(.55)}
+.result-line{text-align:center;font-size:12px;font-weight:700;letter-spacing:2px;color:#f2c94c;min-height:16px;margin-top:2px}
+.empty-fights{padding:60px 0;text-align:center;color:var(--muted)}
+
+.event{padding:56px 5% 40px;border-top:1px solid var(--line)}
+.event-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.event-head h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:46px;line-height:1;margin:0;text-transform:uppercase}
+.event-head .muted{color:var(--muted);font-size:11px;letter-spacing:2px;margin:0 0 8px;font-weight:700}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.mini{background:var(--panel);border:1px solid #ffffff18;padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.mini:hover{border-color:#ffffff40}
+.mini-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:600}
+.mini-body{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.mini-f{display:flex;flex-direction:column;gap:6px;position:relative}
+.mini-f.b{text-align:right;align-items:flex-end}
+.mini-photo{width:100%;aspect-ratio:3/4;background:#222 center top/cover no-repeat;border:1px solid #ffffff1e}
+.mini-photo.empty{background:repeating-linear-gradient(135deg,#1b1d1f 0 12px,#1f2124 12px 24px)}
+.mini-f.a .mini-photo{border-bottom:3px solid var(--red)}
+.mini-f.b .mini-photo{border-bottom:3px solid var(--blue)}
+.mini-f strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;line-height:1;text-transform:uppercase;font-style:italic}
+.mini-f small{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.mini-f .w{display:none;position:absolute;top:8px;left:8px;background:#f2c94c;color:#101112;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:4px 8px}
+.mini-f.b .w{left:auto;right:8px}
+.mini-f.winner .w{display:block}
+.mini-f.winner .mini-photo{border-color:#f2c94c}
+.mini-f.loser .mini-photo{filter:grayscale(1) brightness(.55)}
+.mini-vs{font-family:'Barlow Condensed',Impact,sans-serif;font-size:30px;font-weight:900;font-style:italic;text-shadow:2px 2px 0 var(--red),-2px -2px 0 var(--blue)}
+.mini-bar{height:8px;display:flex;background:#2a2c2f;overflow:hidden}
+.mini-bar .h{background:var(--red);transition:width .8s}
+.mini-bar .x{background:var(--blue);margin-left:auto;transition:width .8s}
+.mini-pcts{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.mini-pcts span:nth-child(2){color:var(--muted);font-weight:600;font-size:12px}
+.mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-actions .vote{min-height:42px;font-size:12px;letter-spacing:1px}
+.mini-actions .vote.a{background:var(--red)} .mini-actions .vote.b{background:var(--blue)}
+.mini-open{background:none;border:1px solid #5f6062;color:#ddd;font-size:12px;font-weight:700;letter-spacing:1px;padding:9px;text-transform:uppercase}
+.mini-open:hover{border-color:#fff;color:#fff}
+
+/* painel: lutas */
+.fight-pick{display:flex;gap:10px;margin-bottom:14px}
+.fight-pick select{flex:1}
+select.field{appearance:auto}
+.fight-pick .button{width:auto;white-space:nowrap}
+.sub-h{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 10px}
+.sub-h.r{color:var(--red)} .sub-h.b{color:#6f97ff}
+@media (max-width:640px){
+  .mini-grid{grid-template-columns:1fr}
+  .event-head h2{font-size:36px}
+}
+
+/* verso da carta com a foto apagada */
+.back-photo{position:absolute;inset:0;z-index:0;background:center top/cover no-repeat;opacity:.32;filter:grayscale(.2)}
+.back-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0c0d99 0%,#0b0c0d40 45%,#0b0c0dcc 100%)}
+.back>*:not(.back-photo){position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -197,18 +264,20 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
     <span class="brand-mark">R<span>B</span></span>
     <span class="brand-text"><b data-t="brandTitle"></b><small data-t="brandSub"></small></span>
   </a>
-  <nav><a href="#arena">Votação</a><a href="#feed">Últimos votos</a></nav>
+  <nav><a href="#arena">Luta principal</a><a href="#card">Card do evento</a></nav>
   <span class="live" id="live"><i></i><span id="liveText">VOTAÇÃO ABERTA</span></span>
 </header>
 
 <section class="hero" id="arena">
   <div class="hero-image" id="heroImage"></div>
 
+  <div id="mainEmpty" class="empty-fights" hidden>Nenhuma luta cadastrada ainda.</div>
+  <div id="mainWrap">
   <div class="meter" aria-live="polite">
     <div class="meter-labels">
-      <div class="meter-side"><strong id="pctH">50%</strong><span><b data-t="happy.name"></b><small id="cntH">0 votos</small></span></div>
+      <div class="meter-side"><strong id="pctH">50%</strong><span><b class="nA"></b><small id="cntH">0 votos</small></span></div>
       <div class="meter-mid" id="total">0 VOTOS</div>
-      <div class="meter-side right"><strong id="pctX">50%</strong><span><b data-t="xiu.name"></b><small id="cntX">0 votos</small></span></div>
+      <div class="meter-side right"><strong id="pctX">50%</strong><span><b class="nB"></b><small id="cntX">0 votos</small></span></div>
     </div>
     <div class="bar"><div class="h" id="barH" style="width:50%"></div><div class="x" id="barX" style="width:50%"></div></div>
   </div>
@@ -216,61 +285,73 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   <p class="eyebrow"><span></span><b data-t="eyebrow"></b></p>
   <h1><span data-t="title1"></span> <em data-t="title2"></em></h1>
   <p class="hero-description" data-t="description"></p>
-  <p class="info" data-t="info"></p>
+  <div class="fight-info"><span class="tag" id="mainTag"></span><p class="info" id="mainInfo"></p></div>
 
   <div class="arena">
-    <div class="fighter happy" data-f="happy">
-      <button class="card" type="button" aria-label="Virar carta do Happy">
+    <div class="fighter happy" data-side="a">
+      <button class="card" type="button" aria-label="Virar carta">
+        <span class="win-badge">🏆 VENCEDOR</span>
         <div class="card-inner">
           <div class="face front">
             <div class="photo empty">SEM FOTO</div>
             <span class="corner">Canto vermelho</span>
             <span class="hint">Toque para ver ↻</span>
-            <div class="nameplate"><small data-t="happy.nick"></small><strong data-t="happy.name"></strong></div>
+            <div class="nameplate"><small class="kA"></small><strong class="nA"></strong></div>
           </div>
           <div class="face back">
-            <h3 data-t="happy.name"></h3>
-            <p class="sub" data-t="happy.nick"></p>
+            <div class="back-photo"></div>
+            <h3 class="nA"></h3>
+            <p class="sub kA"></p>
             <dl class="stats"></dl>
             <div class="back-votes"><strong class="pct">0%</strong><span class="cnt">dos votos</span></div>
           </div>
         </div>
       </button>
-      <button class="vote" type="button">Votar no <span data-t="happy.name"></span></button>
+      <button class="vote" type="button"></button>
     </div>
 
     <div class="vs">VS</div>
 
-    <div class="fighter xiu" data-f="xiu">
-      <button class="card" type="button" aria-label="Virar carta do Xiu">
+    <div class="fighter xiu" data-side="b">
+      <button class="card" type="button" aria-label="Virar carta">
+        <span class="win-badge">🏆 VENCEDOR</span>
         <div class="card-inner">
           <div class="face front">
             <div class="photo empty">SEM FOTO</div>
             <span class="corner">Canto azul</span>
             <span class="hint">Toque para ver ↻</span>
-            <div class="nameplate"><small data-t="xiu.nick"></small><strong data-t="xiu.name"></strong></div>
+            <div class="nameplate"><small class="kB"></small><strong class="nB"></strong></div>
           </div>
           <div class="face back">
-            <h3 data-t="xiu.name"></h3>
-            <p class="sub" data-t="xiu.nick"></p>
+            <div class="back-photo"></div>
+            <h3 class="nB"></h3>
+            <p class="sub kB"></p>
             <dl class="stats"></dl>
             <div class="back-votes"><strong class="pct">0%</strong><span class="cnt">dos votos</span></div>
           </div>
         </div>
       </button>
-      <button class="vote" type="button">Votar no <span data-t="xiu.name"></span></button>
+      <button class="vote" type="button"></button>
     </div>
 
     <aside class="feed" id="feed">
       <h2>Últimos votos</h2>
-      <p class="muted">AO VIVO</p>
-      <ol id="feedList"><li class="empty">Ninguém votou ainda. Seja o primeiro!</li></ol>
+      <p class="muted">AO VIVO · ESTA LUTA</p>
+      <ol id="feedList"></ol>
     </aside>
+  </div>
   </div>
 </section>
 
+<section class="event" id="card" hidden>
+  <div class="event-head">
+    <div><p class="muted">OUTRAS LUTAS</p><h2>Card do evento</h2></div>
+  </div>
+  <div class="mini-grid" id="miniGrid"></div>
+</section>
+
 <div class="ticker" aria-hidden="true">
-  <span data-t="happy.name"></span><b>✱</b><span>QUEM LEVA?</span><b>✱</b><span>BAGRES FIGHT</span><b>✱</b><span data-t="xiu.name"></span>
+  <span class="nA"></span><b>✱</b><span>QUEM LEVA?</span><b>✱</b><span>BAGRES FIGHT</span><b>✱</b><span class="nB"></span>
 </div>
 
 <footer>
@@ -278,12 +359,11 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   <button class="link-btn" id="adminBtn" type="button">Área do administrador</button>
 </footer>
 
-<!-- Janela: registrar nome e votar -->
 <div class="modal" id="voteModal" hidden>
   <form class="box" id="voteForm" autocomplete="on">
     <button class="x-close" type="button" data-close aria-label="Fechar">×</button>
     <h2>Votar no <span id="voteWho"></span></h2>
-    <p>Registre seu nome para votar. Ele vai aparecer na lista de últimos votos. Cada pessoa vota uma vez só.</p>
+    <p>Registre seu nome para votar. Ele vai aparecer na lista de últimos votos. Cada pessoa vota uma vez em cada luta.</p>
     <label for="voterName">Seu nome</label>
     <input class="field" id="voterName" name="nickname" maxlength="24" minlength="2" required placeholder="Ex.: Daniel">
     <div class="err" id="voteErr"></div>
@@ -291,7 +371,6 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   </form>
 </div>
 
-<!-- Janela: login do admin -->
 <div class="modal" id="loginModal" hidden>
   <form class="box" id="loginForm">
     <button class="x-close" type="button" data-close aria-label="Fechar">×</button>
@@ -306,7 +385,6 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   </form>
 </div>
 
-<!-- Painel do admin -->
 <aside class="drawer" id="drawer" hidden>
   <div class="drawer-head">
     <h2>Painel mestre</h2>
@@ -314,8 +392,56 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
   </div>
   <p class="small">As mudanças aparecem para todo mundo assim que você salvar.</p>
 
-  <h3>Votação</h3>
-  <label class="switch"><input type="checkbox" id="aOpen"> Votação aberta</label>
+  <h3>Lutas</h3>
+  <div class="fight-pick">
+    <select class="field" id="aFight" style="margin:0"></select>
+    <button class="button" id="newFight" type="button">+ Nova luta</button>
+  </div>
+
+  <div id="fightEditor">
+    <label class="switch"><input type="checkbox" id="fOpen"> Votação aberta nesta luta</label>
+    <label class="switch"><input type="checkbox" id="fFeatured"> Luta principal (em destaque no topo)</label>
+    <div class="row" style="margin-top:12px">
+      <div><label for="fInfo">Data, hora, local…</label><input class="field" id="fInfo" maxlength="120"></div>
+      <div style="flex:0 0 90px"><label for="fOrder">Ordem</label><input class="field" id="fOrder" type="number" min="0" max="999"></div>
+    </div>
+    <label for="fWinner">Resultado</label>
+    <select class="field" id="fWinner"><option value="">Ainda não aconteceu</option><option value="a">Venceu o canto vermelho</option><option value="b">Venceu o canto azul</option></select>
+    <p class="small">Ao marcar um vencedor, a votação dessa luta fecha e o placar fica como resultado final.</p>
+
+    <p class="sub-h r">Canto vermelho</p>
+    <div class="photo-edit"><div class="thumb" id="tA"></div><div style="flex:1"><label for="pA">Foto</label><input type="file" id="pA" accept="image/*"></div></div>
+    <div class="row">
+      <div><label for="fAName">Nome</label><input class="field" id="fAName" maxlength="24"></div>
+      <div><label for="fANick">Subtítulo</label><input class="field" id="fANick" maxlength="40"></div>
+    </div>
+    <label for="fAStats">Estatísticas (uma por linha, “Nome: valor”)</label><textarea class="field" id="fAStats" maxlength="600"></textarea>
+
+    <p class="sub-h b">Canto azul</p>
+    <div class="photo-edit"><div class="thumb" id="tB"></div><div style="flex:1"><label for="pB">Foto</label><input type="file" id="pB" accept="image/*"></div></div>
+    <div class="row">
+      <div><label for="fBName">Nome</label><input class="field" id="fBName" maxlength="24"></div>
+      <div><label for="fBNick">Subtítulo</label><input class="field" id="fBNick" maxlength="40"></div>
+    </div>
+    <label for="fBStats">Estatísticas (uma por linha, “Nome: valor”)</label><textarea class="field" id="fBStats" maxlength="600"></textarea>
+
+    <button class="button" id="saveFight" type="button">Salvar luta</button>
+
+    <h3>Votos manuais nesta luta</h3>
+    <p class="small">Para quem votou fora do site (no Discord, por exemplo).</p>
+    <div class="row">
+      <div><label for="mName">Nome de quem votou</label><input class="field" id="mName" maxlength="24" placeholder="Ex.: Daniel"></div>
+      <div style="flex:0 0 96px"><label for="mQty">Quantidade</label><input class="field" id="mQty" type="number" min="1" max="50" value="1"></div>
+    </div>
+    <div class="row" style="margin-bottom:6px"><button class="button" id="mA" type="button"></button><button class="button blue" id="mB" type="button"></button></div>
+
+    <h3>Votos desta luta</h3>
+    <ul class="admin-votes" id="adminVotes"></ul>
+    <div class="row">
+      <button class="button outline" id="resetFight" type="button">Zerar votos</button>
+      <button class="button danger" id="deleteFight" type="button">Apagar luta</button>
+    </div>
+  </div>
 
   <h3>Textos da página</h3>
   <div class="row">
@@ -328,48 +454,16 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
     <div><label for="aTitle2">Título (vermelho)</label><input class="field" id="aTitle2" maxlength="40"></div>
   </div>
   <label for="aDesc">Descrição</label><textarea class="field" id="aDesc" maxlength="400" style="min-height:80px"></textarea>
-  <label for="aInfo">Informação do confronto (data, local…)</label><input class="field" id="aInfo" maxlength="120">
-
-  <h3 class="r">Happy · canto vermelho</h3>
-  <div class="photo-edit"><div class="thumb" id="tHappy"></div><div style="flex:1"><label for="pHappy">Foto</label><input type="file" id="pHappy" accept="image/*"></div></div>
-  <div class="row">
-    <div><label for="aHName">Nome</label><input class="field" id="aHName" maxlength="24"></div>
-    <div><label for="aHNick">Subtítulo</label><input class="field" id="aHNick" maxlength="40"></div>
-  </div>
-  <label for="aHStats">Estatísticas (uma por linha, “Nome: valor”)</label><textarea class="field" id="aHStats" maxlength="600"></textarea>
-
-  <h3 class="b">Xiu · canto azul</h3>
-  <div class="photo-edit"><div class="thumb" id="tXiu"></div><div style="flex:1"><label for="pXiu">Foto</label><input type="file" id="pXiu" accept="image/*"></div></div>
-  <div class="row">
-    <div><label for="aXName">Nome</label><input class="field" id="aXName" maxlength="24"></div>
-    <div><label for="aXNick">Subtítulo</label><input class="field" id="aXNick" maxlength="40"></div>
-  </div>
-  <label for="aXStats">Estatísticas (uma por linha, “Nome: valor”)</label><textarea class="field" id="aXStats" maxlength="600"></textarea>
+  <button class="button" id="saveBtn" type="button">Salvar textos</button>
 
   <h3>Imagem de fundo</h3>
   <div class="photo-edit"><div class="thumb" id="tBg" style="width:130px;height:78px"></div><div style="flex:1"><label for="pBg">Trocar fundo</label><input type="file" id="pBg" accept="image/*"></div></div>
-
-  <button class="button" id="saveBtn" type="button">Salvar textos</button>
-
-  <h3>Adicionar votos manuais</h3>
-  <p class="small">Para quem votou fora do site (no Discord, por exemplo). O nome aparece na lista de últimos votos.</p>
-  <div class="row">
-    <div><label for="mName">Nome de quem votou</label><input class="field" id="mName" maxlength="24" placeholder="Ex.: Daniel"></div>
-    <div style="flex:0 0 96px"><label for="mQty">Quantidade</label><input class="field" id="mQty" type="number" min="1" max="50" value="1"></div>
-  </div>
-  <div class="row" style="margin-bottom:6px"><button class="button" id="mHappy" type="button">+ Happy</button><button class="button blue" id="mXiu" type="button">+ Xiu</button></div>
-
-  <h3>Votos registrados</h3>
-  <p class="small">Apague um voto se alguém usar nome ofensivo ou votar de brincadeira.</p>
-  <ul class="admin-votes" id="adminVotes"></ul>
-  <button class="button danger" id="resetBtn" type="button">Zerar toda a votação</button>
 </aside>
 
 <script type="module">
 /* ============================================================
-   CONFIGURAÇÃO — cole aqui o "firebaseConfig" do seu projeto.
-   Enquanto estiver null, o site roda em MODO DE TESTE
-   (votos ficam só no seu navegador; senha do admin: admin).
+   CONFIGURAÇÃO — firebaseConfig do projeto.
+   Se for null, o site roda em MODO DE TESTE (senha do admin: admin).
    ============================================================ */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCnbEGcaNkqnfgf5s1wi1uFy3IR2wkbcLU",
@@ -380,19 +474,22 @@ const FIREBASE_CONFIG = {
   appId: "1:1012371141935:web:6c0f54fa4e4f7199531dda"
 };
 
-const FIGHTERS = ['happy', 'xiu'];
 const DEFAULTS = {
-  open: true,
   brandTitle: 'Rinha de Bagres',
   brandSub: 'Matadores do Cerrado',
   eyebrow: 'Por todo um Discord!',
   title1: 'Quem leva',
   title2: 'essa?',
-  description: 'Happy contra Xiu. Escolha seu lado e acompanhe a votação ao vivo.',
-  info: 'Data: um dia · Hora: em algum momento',
-  happy: { name: 'Happy', nick: 'O sorriso perigoso', stats: 'Idade: 24\nAltura: 1,78 m\nPeso: 77 kg\nCartel: 3-1\nEstilo: Muay Thai\nGolpe favorito: Chute alto' },
-  xiu:   { name: 'Xiu',   nick: 'Silêncio no ringue', stats: 'Idade: 22\nAltura: 1,74 m\nPeso: 76 kg\nCartel: 2-0\nEstilo: Jiu-jítsu\nGolpe favorito: Mata-leão' }
+  description: 'Escolha seu lado e acompanhe a votação ao vivo.',
+  featured: ''
 };
+const NEW_FIGHT = () => ({
+  open: true, winner: '', info: 'Data a definir', order: 0,
+  a: { name: 'Lutador 1', nick: '', stats: 'Idade: \nAltura: \nPeso: \nCartel: \nEstilo: ' },
+  b: { name: 'Lutador 2', nick: '', stats: 'Idade: \nAltura: \nPeso: \nCartel: \nEstilo: ' }
+});
+const INC = n => ({ __inc: n });
+const NOW = { __now: true };
 
 /* ---------------- utilidades ---------------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -403,10 +500,9 @@ const store = {
 };
 const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
 const isPhoto = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
-function toast(msg) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.append(t); setTimeout(() => t.remove(), 3200);
-}
+const fmtVotes = v => `${v} voto${v === 1 ? '' : 's'}`;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function toast(msg) { const t = el('div', 'toast', msg); document.body.append(t); setTimeout(() => t.remove(), 3200); }
 function ago(ms) {
   if (!ms) return 'agora';
   const s = Math.max(0, (Date.now() - ms) / 1000);
@@ -415,13 +511,9 @@ function ago(ms) {
   if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
   return new Date(ms).toLocaleDateString('pt-BR');
 }
-function merge(s) {
-  s = s || {};
-  return {
-    ...DEFAULTS, ...s,
-    happy: { ...DEFAULTS.happy, ...(s.happy || {}) },
-    xiu: { ...DEFAULTS.xiu, ...(s.xiu || {}) }
-  };
+function mergeFight(f) {
+  f = f || {}; const d = NEW_FIGHT();
+  return { ...d, ...f, a: { ...d.a, ...(f.a || {}) }, b: { ...d.b, ...(f.b || {}) } };
 }
 async function compress(file, max = 1000) {
   if (!file || !file.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem.');
@@ -434,60 +526,78 @@ async function compress(file, max = 1000) {
   while (out.length > 700000 && q > .4) { q -= .1; out = c.toDataURL('image/jpeg', q); }
   return out;
 }
+function pctOf(c) {
+  const a = Math.max(0, c?.a || 0), b = Math.max(0, c?.b || 0), t = a + b;
+  const pa = t ? Math.round(a / t * 100) : 50;
+  return { a, b, t, pa, pb: t ? 100 - pa : 50 };
+}
 
 /* ============================================================
-   BACKEND 1: modo de teste (localStorage)
+   ARMAZENAMENTO 1: modo de teste (localStorage)
+   Mesmas operações do Firebase: watchDoc, watchCol, getDoc, getCol, commit
    ============================================================ */
 function demoBackend() {
-  const KEY = 'fa_votacao_demo';
-  const load = () => store.get(KEY) || { settings: {}, votes: [], photos: {} };
-  const subs = { settings: [], counts: [], recent: [], photos: [], all: [], auth: [] };
+  const KEY = 'fa_votacao_demo2';
+  const load = () => store.get(KEY) || {};
+  let watchers = [];
   let admin = sessionStorage.getItem('fa_demo_admin') === '1';
-  let uid = store.get('fa_demo_uid');
-  if (!uid) { uid = crypto.randomUUID(); store.set('fa_demo_uid', uid); }
-  const emit = () => {
-    const d = load();
-    const counts = { happy: 0, xiu: 0 }; d.votes.forEach(v => counts[v.pick]++);
-    const sorted = [...d.votes].sort((a, b) => b.createdAt - a.createdAt);
-    subs.settings.forEach(f => f(d.settings));
-    subs.counts.forEach(f => f(counts));
-    subs.recent.forEach(f => f(sorted.slice(0, 12)));
-    subs.photos.forEach(f => f(d.photos));
-    subs.all.forEach(f => f(sorted));
+  let uid = store.get('fa_demo_uid'); if (!uid) { uid = crypto.randomUUID(); store.set('fa_demo_uid', uid); }
+  const authSubs = [];
+  const parent = p => p.split('/').slice(0, -1).join('/');
+  const colList = (db, col, o = {}) => {
+    let l = Object.entries(db).filter(([p]) => parent(p) === col).map(([p, d]) => ({ id: p.split('/').pop(), ...d }));
+    if (o.orderBy) l.sort((x, y) => ((x[o.orderBy] ?? 0) - (y[o.orderBy] ?? 0)) * (o.desc ? -1 : 1));
+    if (o.limit) l = l.slice(0, o.limit);
+    return l;
   };
-  const save = d => { store.set(KEY, d); emit(); };
-  addEventListener('storage', e => e.key === KEY && emit());
-  const on = (k, f) => { subs[k].push(f); setTimeout(emit); return () => subs[k] = subs[k].filter(x => x !== f); };
+  const fire = () => { const db = load(); watchers.forEach(w => w.kind === 'doc' ? w.cb(db[w.path] ?? null) : w.cb(colList(db, w.path, w.o))); };
+  addEventListener('storage', e => e.key === KEY && fire());
+  const resolve = (old, data) => {
+    const out = { ...(old || {}) };
+    for (const [k, v] of Object.entries(data)) {
+      if (v && v.__inc !== undefined) out[k] = (out[k] || 0) + v.__inc;
+      else if (v && v.__now) out[k] = Date.now();
+      else if (v && v.__ts !== undefined) out[k] = v.__ts;
+      else out[k] = v;
+    }
+    return out;
+  };
+  const add = w => { watchers.push(w); setTimeout(fire); return () => { watchers = watchers.filter(x => x !== w); }; };
+  // luta de exemplo só no modo de teste
+  if (!Object.keys(load()).some(p => p.startsWith('fights/'))) {
+    const db = load(); db['fights/demo1'] = { ...NEW_FIGHT(), a: { name: 'Happy', nick: 'O sorriso perigoso', stats: 'Idade: 24\nAltura: 1,78 m' }, b: { name: 'Xiu', nick: 'Silêncio no ringue', stats: 'Idade: 22\nAltura: 1,74 m' }, info: 'Data: um dia', order: 1 };
+    db['counts/demo1'] = { a: 0, b: 0 }; store.set(KEY, db);
+  }
   return {
     demo: true,
-    onAuth(f) { subs.auth.push(f); setTimeout(() => f({ admin })); },
-    watchSettings: f => on('settings', f),
-    watchCounts: f => on('counts', f),
-    watchRecent: f => on('recent', f),
-    watchPhotos: f => on('photos', f),
-    watchAllVotes: f => on('all', f),
-    async myVote() { return load().votes.find(v => v.id === uid)?.pick || null; },
-    async vote(name, pick) {
-      const d = load();
-      if (merge(d.settings).open === false) throw new Error('A votação está fechada.');
-      if (d.votes.some(v => v.id === uid)) throw new Error('Você já votou.');
-      d.votes.push({ id: uid, name, pick, createdAt: Date.now() }); save(d);
+    uid: () => uid,
+    isAdmin: () => admin,
+    onAuth(f) { authSubs.push(f); setTimeout(() => f({ admin })); },
+    watchDoc: (path, cb) => add({ kind: 'doc', path, cb }),
+    watchCol: (path, o, cb) => add({ kind: 'col', path, o, cb }),
+    async getDoc(path) { return load()[path] ?? null; },
+    async getCol(path) { return colList(load(), path); },
+    newId: () => 'f' + Math.random().toString(36).slice(2, 10),
+    async commit(ops) {
+      const db = load();
+      for (const op of ops) {
+        if (op.type === 'delete') delete db[op.path];
+        else if (op.type === 'update') { if (!db[op.path]) throw new Error('not-found'); db[op.path] = resolve(db[op.path], op.data); }
+        else if (op.type === 'create') { if (db[op.path]) { const e = new Error('Você já votou nesta luta.'); e.code = 'permission-denied'; throw e; } db[op.path] = resolve(null, op.data); }
+        else db[op.path] = resolve(op.merge ? db[op.path] : null, op.data);
+      }
+      store.set(KEY, db); fire();
     },
     async login(email, pass) {
       if (pass !== 'admin') throw new Error('No modo de teste a senha é: admin');
-      admin = true; sessionStorage.setItem('fa_demo_admin', '1'); subs.auth.forEach(f => f({ admin }));
+      admin = true; sessionStorage.setItem('fa_demo_admin', '1'); authSubs.forEach(f => f({ admin }));
     },
-    async logout() { admin = false; sessionStorage.removeItem('fa_demo_admin'); subs.auth.forEach(f => f({ admin })); },
-    async saveSettings(s) { const d = load(); d.settings = s; save(d); },
-    async savePhoto(id, data) { const d = load(); d.photos[id] = data; save(d); },
-    async deleteVote(v) { const d = load(); d.votes = d.votes.filter(x => x.id !== v.id); save(d); },
-    async addManual(name, pick, qty) { const d = load(); for (let i = 0; i < qty; i++) d.votes.push({ id: 'm' + crypto.randomUUID(), name, pick, manual: true, createdAt: Date.now() }); save(d); },
-    async resetAll() { const d = load(); d.votes = []; save(d); }
+    async logout() { admin = false; sessionStorage.removeItem('fa_demo_admin'); authSubs.forEach(f => f({ admin })); }
   };
 }
 
 /* ============================================================
-   BACKEND 2: Firebase (site real, na internet)
+   ARMAZENAMENTO 2: Firebase (site real)
    ============================================================ */
 async function firebaseBackend(cfg) {
   const V = '11.0.2';
@@ -497,318 +607,480 @@ async function firebaseBackend(cfg) {
   const app = initializeApp(cfg);
   const auth = A.getAuth(app);
   const db = F.getFirestore(app);
-  const settingsRef = F.doc(db, 'meta', 'settings');
-  const countsRef = F.doc(db, 'meta', 'counts');
-  let user = null;
-  let ready; const readyP = new Promise(r => ready = r);
+  let user = null, ready; const readyP = new Promise(r => ready = r);
   const authSubs = [];
   A.onAuthStateChanged(auth, u => {
     if (!u) { A.signInAnonymously(auth).catch(e => toast('Erro ao conectar: ' + e.code)); return; }
-    user = u; ready();
-    authSubs.forEach(f => f({ admin: !u.isAnonymous }));
+    user = u; ready(); authSubs.forEach(f => f({ admin: !u.isAnonymous }));
   });
-  const ms = v => v?.createdAt?.toMillis?.() || Date.now();
+  const conv = d => { const o = {}; for (const [k, v] of Object.entries(d || {})) o[k] = v && typeof v.toMillis === 'function' ? v.toMillis() : v; return o; };
+  const snapData = s => conv(s.data({ serverTimestamps: 'estimate' }));
+  const prep = data => {
+    const o = {};
+    for (const [k, v] of Object.entries(data)) {
+      if (v && v.__inc !== undefined) o[k] = F.increment(v.__inc);
+      else if (v && v.__now) o[k] = F.serverTimestamp();
+      else if (v && v.__ts !== undefined) o[k] = F.Timestamp.fromMillis(v.__ts);
+      else o[k] = v;
+    }
+    return o;
+  };
+  const colQuery = (path, o = {}) => {
+    const parts = [F.collection(db, path)];
+    if (o.orderBy) parts.push(F.orderBy(o.orderBy, o.desc ? 'desc' : 'asc'));
+    if (o.limit) parts.push(F.limit(o.limit));
+    return parts.length > 1 ? F.query(...parts) : parts[0];
+  };
   return {
     demo: false,
+    uid: () => user?.uid,
+    isAdmin: () => !!user && !user.isAnonymous,
+    ready: readyP,
     onAuth(f) { authSubs.push(f); if (user) f({ admin: !user.isAnonymous }); },
-    watchSettings: f => F.onSnapshot(settingsRef, s => f(s.exists() ? s.data() : {}), () => f({})),
-    watchCounts: f => F.onSnapshot(countsRef, s => f(s.exists() ? s.data() : { happy: 0, xiu: 0 }), () => {}),
-    watchRecent: f => F.onSnapshot(
-      F.query(F.collection(db, 'votes'), F.orderBy('createdAt', 'desc'), F.limit(12)),
-      q => f(q.docs.map(d => ({ id: d.id, ...d.data(), createdAt: ms(d.data()) }))), () => {}),
-    watchPhotos(f) {
-      const photos = {};
-      const unsubs = ['happy', 'xiu', 'bg'].map(id => F.onSnapshot(F.doc(db, 'photos', id), s => {
-        photos[id] = s.exists() ? s.data().data : null; f({ ...photos });
-      }, () => {}));
-      return () => unsubs.forEach(u => u());
-    },
-    watchAllVotes: f => F.onSnapshot(F.query(F.collection(db, 'votes'), F.orderBy('createdAt', 'desc')),
-      q => f(q.docs.map(d => ({ id: d.id, ...d.data(), createdAt: ms(d.data()) }))), () => {}),
-    async myVote() {
+    watchDoc: (path, cb) => F.onSnapshot(F.doc(db, path), s => cb(s.exists() ? snapData(s) : null), () => cb(null)),
+    watchCol: (path, o, cb) => F.onSnapshot(colQuery(path, o), q => cb(q.docs.map(d => ({ id: d.id, ...snapData(d) }))), () => {}),
+    async getDoc(path) { await readyP; const s = await F.getDoc(F.doc(db, path)); return s.exists() ? snapData(s) : null; },
+    async getCol(path) { await readyP; const q = await F.getDocs(F.collection(db, path)); return q.docs.map(d => ({ id: d.id, ...snapData(d) })); },
+    newId: () => F.doc(F.collection(db, 'fights')).id,
+    async commit(ops) {
       await readyP;
-      const s = await F.getDoc(F.doc(db, 'votes', user.uid));
-      return s.exists() ? s.data().pick : null;
-    },
-    async vote(name, pick) {
-      await readyP;
-      const b = F.writeBatch(db);
-      b.set(F.doc(db, 'votes', user.uid), { name, pick, createdAt: F.serverTimestamp() });
-      b.update(countsRef, { [pick]: F.increment(1) });
-      try { await b.commit(); }
-      catch (e) {
-        if (e.code === 'permission-denied') throw new Error('Não deu: a votação pode estar fechada ou você já votou.');
-        throw new Error('Erro ao votar (' + e.code + '). Tente de novo.');
+      for (let i = 0; i < ops.length; i += 400) {
+        const b = F.writeBatch(db);
+        for (const op of ops.slice(i, i + 400)) {
+          const ref = F.doc(db, op.path);
+          if (op.type === 'delete') b.delete(ref);
+          else if (op.type === 'update') b.update(ref, prep(op.data));
+          else if (op.merge) b.set(ref, prep(op.data), { merge: true });
+          else b.set(ref, prep(op.data));
+        }
+        await b.commit();
       }
     },
     async login(email, pass) {
       try { await A.signInWithEmailAndPassword(auth, email, pass); }
       catch { throw new Error('E-mail ou senha incorretos.'); }
-      const c = await F.getDoc(countsRef);
-      if (!c.exists()) await F.setDoc(countsRef, { happy: 0, xiu: 0 });
     },
-    async logout() { await A.signOut(auth); },
-    async saveSettings(s) { await F.setDoc(settingsRef, s); },
-    async savePhoto(id, data) { await F.setDoc(F.doc(db, 'photos', id), { data }); },
-    async addManual(name, pick, qty) {
-      const b = F.writeBatch(db);
-      for (let i = 0; i < qty; i++) b.set(F.doc(F.collection(db, 'votes')), { name, pick, manual: true, createdAt: F.serverTimestamp() });
-      b.update(countsRef, { [pick]: F.increment(qty) });
-      await b.commit();
-    },
-    async deleteVote(v) {
-      const b = F.writeBatch(db);
-      b.delete(F.doc(db, 'votes', v.id));
-      b.update(countsRef, { [v.pick]: F.increment(-1) });
-      await b.commit();
-    },
-    async resetAll() {
-      const q = await F.getDocs(F.collection(db, 'votes'));
-      for (let i = 0; i < q.docs.length; i += 400) {
-        const b = F.writeBatch(db);
-        q.docs.slice(i, i + 400).forEach(d => b.delete(d.ref));
-        await b.commit();
-      }
-      await F.setDoc(countsRef, { happy: 0, xiu: 0 });
-    }
+    async logout() { await A.signOut(auth); }
   };
 }
 
 /* ============================================================
-   INTERFACE
+   ESTADO E TELA
    ============================================================ */
-let api, settings = merge(), counts = { happy: 0, xiu: 0 }, myPick = null, isAdmin = false, stopAll = null;
+let api;
+let settings = { ...DEFAULTS };
+let fights = [];            // [{id, ...}]
+const counts = {};          // fid -> {a,b}
+const photos = {};          // key -> dataURL
+const myVotes = {};         // fid -> 'a'|'b'|null
+const subs = {};            // fid -> [unsub...]
+let viewedId = null;        // luta mostrada no topo
+let unsubRecent = null, recentFor = null;
+let isAdmin = false;
 
-function renderText() {
-  $$('[data-t]').forEach(el => {
-    const path = el.dataset.t.split('.');
-    let v = settings; path.forEach(p => v = v?.[p]);
-    el.textContent = v ?? '';
+const fightById = id => fights.find(f => f.id === id);
+function mainFight() {
+  return fightById(viewedId) || fightById(settings.featured) || fights.find(f => !f.winner) || fights[0] || null;
+}
+const isOpen = f => f && f.open !== false && !f.winner;
+const photoOf = (fid, side) => photos[`${fid}_${side}`];
+
+function setPhoto(node, data, emptyText) {
+  const ok = isPhoto(data);
+  node.classList.toggle('empty', !ok);
+  node.style.backgroundImage = ok ? `url("${data}")` : '';
+  if (emptyText !== undefined) node.textContent = ok ? '' : emptyText;
+}
+function renderStats(dl, text) {
+  dl.replaceChildren();
+  String(text || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+    const i = line.indexOf(':'); const row = el('div');
+    row.append(el('dt', '', i > -1 ? line.slice(0, i).trim() : line), el('dd', '', i > -1 ? line.slice(i + 1).trim() : ''));
+    dl.append(row);
   });
-  for (const f of FIGHTERS) {
-    const dl = $(`.fighter.${f} .stats`); dl.replaceChildren();
-    String(settings[f].stats || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
-      const i = line.indexOf(':');
-      const row = document.createElement('div');
-      const dt = document.createElement('dt'); const dd = document.createElement('dd');
-      dt.textContent = i > -1 ? line.slice(0, i).trim() : line;
-      dd.textContent = i > -1 ? line.slice(i + 1).trim() : '';
-      row.append(dt, dd); dl.append(row);
-    });
-    $(`.fighter.${f} .card`).setAttribute('aria-label', `Virar carta de ${settings[f].name}`);
-  }
-  $('#mHappy').textContent = '+ Voto no ' + settings.happy.name;
-  $('#mXiu').textContent = '+ Voto no ' + settings.xiu.name;
-  const open = settings.open !== false;
-  $('#live').classList.toggle('closed', !open);
-  $('#liveText').textContent = open ? 'VOTAÇÃO ABERTA' : 'VOTAÇÃO ENCERRADA';
-  document.title = `${settings.happy.name} x ${settings.xiu.name} · Votação · ${settings.brandTitle}`;
-  renderButtons();
 }
 
-function renderCounts() {
-  const h = Math.max(0, counts.happy || 0), x = Math.max(0, counts.xiu || 0), t = h + x;
-  const ph = t ? Math.round(h / t * 100) : 50, px = t ? 100 - ph : 50;
-  $('#pctH').textContent = ph + '%'; $('#pctX').textContent = px + '%';
-  $('#barH').style.width = ph + '%'; $('#barX').style.width = px + '%';
-  const n = v => `${v} voto${v === 1 ? '' : 's'}`;
-  $('#cntH').textContent = n(h); $('#cntX').textContent = n(x);
-  $('#total').textContent = `${t} VOTO${t === 1 ? '' : 'S'}`;
-  $('.fighter.happy .pct').textContent = (t ? ph : 0) + '%';
-  $('.fighter.xiu .pct').textContent = (t ? px : 0) + '%';
-  $('.fighter.happy .cnt').textContent = `dos votos · ${n(h)}`;
-  $('.fighter.xiu .cnt').textContent = `dos votos · ${n(x)}`;
+function renderPage() {
+  $$('[data-t]').forEach(n => { n.textContent = settings[n.dataset.t] ?? ''; });
+  renderMain(); renderCard();
 }
 
-function renderFeed(list) {
-  const ol = $('#feedList'); ol.replaceChildren();
-  if (!list.length) {
-    const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Ninguém votou ainda. Seja o primeiro!'; ol.append(li); return;
+function renderMain() {
+  const f = mainFight();
+  $('#mainEmpty').hidden = !!f; $('#mainWrap').hidden = !f;
+  if (!f) { $('#card').hidden = true; return; }
+  const c = pctOf(counts[f.id]);
+  $$('.nA').forEach(n => n.textContent = f.a.name); $$('.nB').forEach(n => n.textContent = f.b.name);
+  $$('.kA').forEach(n => n.textContent = f.a.nick); $$('.kB').forEach(n => n.textContent = f.b.nick);
+  $('#pctH').textContent = c.pa + '%'; $('#pctX').textContent = c.pb + '%';
+  $('#barH').style.width = c.pa + '%'; $('#barX').style.width = c.pb + '%';
+  $('#cntH').textContent = fmtVotes(c.a); $('#cntX').textContent = fmtVotes(c.b);
+  $('#total').textContent = f.winner ? 'RESULTADO FINAL' : `${c.t} VOTO${c.t === 1 ? '' : 'S'}`;
+  $('#mainInfo').textContent = f.info || '';
+  const tag = $('#mainTag');
+  tag.className = 'tag ' + (f.winner ? 'result' : isOpen(f) ? 'open' : 'closed');
+  tag.textContent = f.winner ? `Venceu ${f[f.winner].name}` : isOpen(f) ? 'Votação aberta' : 'Votação encerrada';
+  $('#live').classList.toggle('closed', !isOpen(f));
+  $('#liveText').textContent = f.winner ? 'RESULTADO FINAL' : isOpen(f) ? 'VOTAÇÃO ABERTA' : 'VOTAÇÃO ENCERRADA';
+  document.title = `${f.a.name} x ${f.b.name} · Votação · ${settings.brandTitle}`;
+  for (const side of ['a', 'b']) {
+    const box = $(`.fighter[data-side="${side}"]`);
+    box.classList.toggle('winner', f.winner === side);
+    box.classList.toggle('loser', !!f.winner && f.winner !== side);
+    setPhoto($('.photo', box), photoOf(f.id, side), 'SEM FOTO');
+    const bp = $('.back-photo', box), pd = photoOf(f.id, side); bp.style.backgroundImage = isPhoto(pd) ? `url("${pd}")` : '';
+    renderStats($('.stats', box), f[side].stats);
+    $('.pct', box).textContent = (c.t ? (side === 'a' ? c.pa : c.pb) : 0) + '%';
+    $('.cnt', box).textContent = 'dos votos · ' + fmtVotes(side === 'a' ? c.a : c.b);
+    $('.card', box).setAttribute('aria-label', `Virar carta de ${f[side].name}`);
+    renderVoteBtn($('.vote', box), f, side);
   }
+  if (recentFor !== f.id) {
+    unsubRecent?.(); recentFor = f.id; $('#feedList').replaceChildren();
+    unsubRecent = api.watchCol(`fights/${f.id}/votes`, { orderBy: 'createdAt', desc: true, limit: 12 }, list => { if (recentFor === f.id) renderFeed(list, f.id); });
+  }
+}
+
+function renderVoteBtn(btn, f, side) {
+  const mine = myVotes[f.id];
+  btn.disabled = !isOpen(f) || !!mine;
+  btn.classList.toggle('mine', mine === side);
+  btn.dataset.fid = f.id; btn.dataset.side = side;
+  if (mine === side) btn.textContent = '✓ Seu voto';
+  else if (f.winner === side) btn.textContent = '🏆 Vencedor';
+  else btn.textContent = 'Votar no ' + f[side].name;
+}
+
+function renderFeed(list, fid) {
+  const f = fightById(fid); const ol = $('#feedList'); ol.replaceChildren();
+  if (!f) return;
+  if (!list.length) { ol.append(el('li', 'empty', 'Ninguém votou ainda. Seja o primeiro!')); return; }
   for (const v of list) {
-    if (!FIGHTERS.includes(v.pick)) continue;
-    const li = document.createElement('li'); li.className = v.pick;
-    const a = document.createElement('div');
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = cleanName(v.name) || 'Anônimo';
-    const t = document.createElement('span'); t.className = 't'; t.textContent = ago(v.createdAt);
-    a.append(n, t);
-    const p = document.createElement('span'); p.className = 'p'; p.textContent = settings[v.pick].name;
-    li.append(a, p); ol.append(li);
+    if (v.pick !== 'a' && v.pick !== 'b') continue;
+    const li = el('li', v.pick === 'a' ? 'happy' : 'xiu');
+    const left = el('div'); left.append(el('span', 'n', cleanName(v.name) || 'Anônimo'), el('span', 't', ago(v.createdAt)));
+    li.append(left, el('span', 'p', f[v.pick].name)); ol.append(li);
   }
 }
 
-function renderPhotos(p) {
-  for (const f of FIGHTERS) {
-    const el = $(`.fighter.${f} .photo`);
-    const ok = isPhoto(p[f]);
-    el.classList.toggle('empty', !ok);
-    el.textContent = ok ? '' : 'SEM FOTO';
-    el.style.backgroundImage = ok ? `url("${p[f]}")` : '';
-    $(f === 'happy' ? '#tHappy' : '#tXiu').style.backgroundImage = ok ? `url("${p[f]}")` : '';
+function renderCard() {
+  const main = mainFight();
+  const others = fights.filter(f => f !== main);
+  $('#card').hidden = !others.length;
+  const grid = $('#miniGrid'); grid.replaceChildren();
+  for (const f of others) {
+    const c = pctOf(counts[f.id]);
+    const card = el('article', 'mini');
+    const top = el('div', 'mini-top');
+    const tag = el('span', 'tag ' + (f.winner ? 'result' : isOpen(f) ? 'open' : 'closed'), f.winner ? 'Resultado' : isOpen(f) ? 'Aberta' : 'Encerrada');
+    top.append(el('span', '', f.info || ''), tag);
+    const body = el('div', 'mini-body');
+    const side = s => {
+      const w = el('div', `mini-f ${s}` + (f.winner === s ? ' winner' : f.winner ? ' loser' : ''));
+      const ph = el('div', 'mini-photo'); setPhoto(ph, photoOf(f.id, s));
+      w.append(ph, el('span', 'w', '🏆 VENCEDOR'), el('strong', '', f[s].name), el('small', '', f[s].nick || ''));
+      return w;
+    };
+    body.append(side('a'), el('div', 'mini-vs', 'VS'), side('b'));
+    const bar = el('div', 'mini-bar'); const h = el('div', 'h'), x = el('div', 'x');
+    h.style.width = c.pa + '%'; x.style.width = c.pb + '%'; bar.append(h, x);
+    const pcts = el('div', 'mini-pcts'); pcts.append(el('span', '', c.pa + '%'), el('span', '', fmtVotes(c.t)), el('span', '', c.pb + '%'));
+    const actions = el('div', 'mini-actions');
+    for (const s of ['a', 'b']) { const b = el('button', `vote ${s}`); b.type = 'button'; renderVoteBtn(b, f, s); actions.append(b); }
+    const open = el('button', 'mini-open', 'Ver em destaque ↑'); open.type = 'button';
+    open.addEventListener('click', () => { viewedId = f.id; renderPage(); $('#arena').scrollIntoView({ behavior: 'smooth' }); });
+    card.append(top, body, bar, pcts, actions, open);
+    grid.append(card);
   }
-  const bg = isPhoto(p.bg) ? `url("${p.bg}")` : '';
-  $('#heroImage').style.backgroundImage = bg;
-  $('#tBg').style.backgroundImage = bg;
 }
 
-function renderButtons() {
-  const open = settings.open !== false;
-  for (const f of FIGHTERS) {
-    const b = $(`.fighter.${f} .vote`);
-    b.disabled = !open || !!myPick;
-    b.classList.toggle('mine', myPick === f);
-    b.replaceChildren();
-    if (myPick === f) b.textContent = '✓ Seu voto';
-    else { b.append('Votar no '); const s = document.createElement('span'); s.textContent = settings[f].name; b.append(s); }
+/* --- assinaturas por luta --- */
+function syncFightSubs() {
+  const ids = new Set(fights.map(f => f.id));
+  for (const id of Object.keys(subs)) if (!ids.has(id)) { subs[id].forEach(u => u()); delete subs[id]; }
+  for (const f of fights) {
+    if (subs[f.id]) continue;
+    subs[f.id] = [
+      api.watchDoc(`counts/${f.id}`, c => { counts[f.id] = c || { a: 0, b: 0 }; renderPage(); }),
+      api.watchDoc(`photos/${f.id}_a`, p => { photos[`${f.id}_a`] = p?.data; renderPage(); renderAdminThumbs(); }),
+      api.watchDoc(`photos/${f.id}_b`, p => { photos[`${f.id}_b`] = p?.data; renderPage(); renderAdminThumbs(); })
+    ];
+    loadMyVote(f.id);
   }
+}
+async function loadMyVote(fid) {
+  try { const v = await api.getDoc(`fights/${fid}/votes/${api.uid()}`); myVotes[fid] = v?.pick || null; }
+  catch { myVotes[fid] = null; }
+  renderPage();
 }
 
 /* --- cartas que viram --- */
 $$('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('flipped')));
 
 /* --- votar --- */
-let pending = null;
+let pending = null, voting = false;
 const openModal = id => { $(id).hidden = false; };
 const closeModals = () => $$('.modal').forEach(m => m.hidden = true);
 $$('[data-close]').forEach(b => b.addEventListener('click', closeModals));
 $$('.modal').forEach(m => m.addEventListener('click', e => e.target === m && closeModals()));
 addEventListener('keydown', e => e.key === 'Escape' && closeModals());
 
-$$('.fighter .vote').forEach(b => b.addEventListener('click', () => {
-  pending = b.closest('.fighter').dataset.f;
-  $('#voteWho').textContent = settings[pending].name;
-  $('#voteSubmit').className = 'button' + (pending === 'xiu' ? ' blue' : '');
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.vote'); if (!b || b.disabled || !b.dataset.fid) return;
+  const f = fightById(b.dataset.fid); if (!f) return;
+  pending = { fid: f.id, side: b.dataset.side };
+  $('#voteWho').textContent = f[pending.side].name;
+  $('#voteSubmit').className = 'button' + (pending.side === 'b' ? ' blue' : '');
   $('#voteErr').textContent = '';
   $('#voterName').value = store.get('fa_nome') || '';
   openModal('#voteModal'); $('#voterName').focus();
-}));
-
-let voting = false;
-$('#voteForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (voting) return;
-  const name = cleanName($('#voterName').value);
-  if (name.length < 2) { $('#voteErr').textContent = 'Digite um nome com pelo menos 2 letras.'; return; }
-  voting = true; $('#voteSubmit').disabled = true;
-  try {
-    await api.vote(name, pending);
-    store.set('fa_nome', name);
-    myPick = pending; renderButtons(); closeModals();
-    toast(`Voto registrado no ${settings[pending].name}!`);
-  } catch (err) { $('#voteErr').textContent = err.message; }
-  finally { voting = false; $('#voteSubmit').disabled = false; }
 });
 
-/* --- admin --- */
+$('#voteForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (voting || !pending) return;
+  const name = cleanName($('#voterName').value);
+  if (name.length < 2) { $('#voteErr').textContent = 'Digite um nome com pelo menos 2 letras.'; return; }
+  const { fid, side } = pending;
+  voting = true; $('#voteSubmit').disabled = true;
+  try {
+    await api.commit([
+      { type: 'create', path: `fights/${fid}/votes/${api.uid()}`, data: { name, pick: side, createdAt: NOW } },
+      { type: 'update', path: `counts/${fid}`, data: { [side]: INC(1) } }
+    ]);
+    store.set('fa_nome', name);
+    myVotes[fid] = side; renderPage(); closeModals();
+    toast(`Voto registrado no ${fightById(fid)?.[side].name}!`);
+  } catch (err) {
+    $('#voteErr').textContent = err.code === 'permission-denied' ? 'Não deu: a votação pode estar fechada ou você já votou nesta luta.' : 'Erro ao votar. Tente de novo.';
+  } finally { voting = false; $('#voteSubmit').disabled = false; }
+});
+
+/* ============================================================
+   PAINEL MESTRE
+   ============================================================ */
+let editId = null, unsubAdminVotes = null;
+
 $('#adminBtn').addEventListener('click', () => {
   if (isAdmin) return openDrawer();
   $('#loginErr').textContent = '';
-  $('#loginHint').textContent = api.demo ? 'Modo de teste: use qualquer e-mail e a senha "admin".' : 'Entre com a conta mestra para editar textos e fotos.';
+  $('#loginHint').textContent = api.demo ? 'Modo de teste: use qualquer e-mail e a senha "admin".' : 'Entre com a conta mestra para editar lutas, textos e fotos.';
   openModal('#loginModal'); $('#loginEmail').focus();
 });
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  try { await api.login($('#loginEmail').value.trim(), $('#loginPass').value); $('#loginPass').value = ''; closeModals(); openDrawer(); }
+  try { await api.login($('#loginEmail').value.trim(), $('#loginPass').value); $('#loginPass').value = ''; closeModals(); }
   catch (err) { $('#loginErr').textContent = err.message; }
 });
 $('#logoutBtn').addEventListener('click', async () => { closeDrawer(); await api.logout(); toast('Você saiu da conta mestra.'); });
 $('#closeDrawer').addEventListener('click', closeDrawer);
 
-function fillForm() {
-  const s = settings;
-  $('#aOpen').checked = s.open !== false;
-  $('#aBrand').value = s.brandTitle; $('#aBrandSub').value = s.brandSub;
-  $('#aEyebrow').value = s.eyebrow; $('#aTitle1').value = s.title1; $('#aTitle2').value = s.title2;
-  $('#aDesc').value = s.description; $('#aInfo').value = s.info;
-  $('#aHName').value = s.happy.name; $('#aHNick').value = s.happy.nick; $('#aHStats').value = s.happy.stats;
-  $('#aXName').value = s.xiu.name; $('#aXNick').value = s.xiu.nick; $('#aXStats').value = s.xiu.stats;
-}
-function readForm() {
-  const t = (id, max) => $(id).value.trim().slice(0, max);
-  return {
-    open: $('#aOpen').checked,
-    brandTitle: t('#aBrand', 40) || 'Rinha de Bagres', brandSub: t('#aBrandSub', 60),
-    eyebrow: t('#aEyebrow', 80), title1: t('#aTitle1', 40), title2: t('#aTitle2', 40),
-    description: t('#aDesc', 400), info: t('#aInfo', 120),
-    happy: { name: t('#aHName', 24) || 'Happy', nick: t('#aHNick', 40), stats: t('#aHStats', 600) },
-    xiu: { name: t('#aXName', 24) || 'Xiu', nick: t('#aXNick', 40), stats: t('#aXStats', 600) }
-  };
-}
-let unsubAll = null;
 function openDrawer() {
   if (!isAdmin) return;
-  fillForm(); $('#drawer').hidden = false;
-  unsubAll?.(); unsubAll = api.watchAllVotes(renderAdminVotes);
+  $('#aBrand').value = settings.brandTitle; $('#aBrandSub').value = settings.brandSub;
+  $('#aEyebrow').value = settings.eyebrow; $('#aTitle1').value = settings.title1; $('#aTitle2').value = settings.title2;
+  $('#aDesc').value = settings.description;
+  if (!fightById(editId)) editId = mainFight()?.id || null;
+  fillFightPicker(); fillFightForm();
+  $('#drawer').hidden = false;
 }
-function closeDrawer() { $('#drawer').hidden = true; unsubAll?.(); unsubAll = null; }
+function closeDrawer() { $('#drawer').hidden = true; unsubAdminVotes?.(); unsubAdminVotes = null; }
 
-$('#saveBtn').addEventListener('click', async () => {
-  try { await api.saveSettings(readForm()); toast('Textos salvos!'); }
+function fillFightPicker() {
+  const sel = $('#aFight'); sel.replaceChildren();
+  for (const f of fights) {
+    const o = el('option', '', `${f.a.name} x ${f.b.name}${settings.featured === f.id ? ' ★' : ''}${f.winner ? ' (resultado)' : ''}`);
+    o.value = f.id; sel.append(o);
+  }
+  sel.value = editId || '';
+  $('#fightEditor').hidden = !editId;
+}
+function fillFightForm() {
+  const f = fightById(editId);
+  unsubAdminVotes?.(); unsubAdminVotes = null;
+  if (!f) { $('#fightEditor').hidden = true; return; }
+  $('#fightEditor').hidden = false;
+  $('#fOpen').checked = f.open !== false; $('#fFeatured').checked = settings.featured === f.id;
+  $('#fInfo').value = f.info || ''; $('#fOrder').value = f.order ?? 0; $('#fWinner').value = f.winner || '';
+  $('#fAName').value = f.a.name; $('#fANick').value = f.a.nick; $('#fAStats').value = f.a.stats;
+  $('#fBName').value = f.b.name; $('#fBNick').value = f.b.nick; $('#fBStats').value = f.b.stats;
+  $('#mA').textContent = '+ Voto no ' + f.a.name; $('#mB').textContent = '+ Voto no ' + f.b.name;
+  renderAdminThumbs();
+  unsubAdminVotes = api.watchCol(`fights/${f.id}/votes`, { orderBy: 'createdAt', desc: true }, renderAdminVotes);
+}
+function renderAdminThumbs() {
+  if (!editId) return;
+  const a = photoOf(editId, 'a'), b = photoOf(editId, 'b');
+  $('#tA').style.backgroundImage = isPhoto(a) ? `url("${a}")` : '';
+  $('#tB').style.backgroundImage = isPhoto(b) ? `url("${b}")` : '';
+}
+$('#aFight').addEventListener('change', e => { editId = e.target.value; fillFightForm(); });
+
+$('#newFight').addEventListener('click', async () => {
+  const id = api.newId(); const f = NEW_FIGHT();
+  f.order = Math.max(0, ...fights.map(x => x.order || 0)) + 1;
+  try {
+    await api.commit([{ type: 'set', path: `fights/${id}`, data: f }, { type: 'set', path: `counts/${id}`, data: { a: 0, b: 0 } }]);
+    editId = id; toast('Luta criada! Preencha os nomes e salve.');
+    setTimeout(() => { fillFightPicker(); fillFightForm(); $('#fAName').focus(); }, 300);
+  } catch (e) { toast('Erro: ' + (e.code || e.message)); }
+});
+
+function readFightForm() {
+  const t = (id, max) => $(id).value.trim().slice(0, max);
+  return {
+    open: $('#fOpen').checked, info: t('#fInfo', 120), order: Math.max(0, Math.min(999, parseInt($('#fOrder').value, 10) || 0)),
+    winner: $('#fWinner').value === 'a' || $('#fWinner').value === 'b' ? $('#fWinner').value : '',
+    a: { name: t('#fAName', 24) || 'Lutador 1', nick: t('#fANick', 40), stats: t('#fAStats', 600) },
+    b: { name: t('#fBName', 24) || 'Lutador 2', nick: t('#fBNick', 40), stats: t('#fBStats', 600) }
+  };
+}
+$('#saveFight').addEventListener('click', async () => {
+  if (!editId) return;
+  const data = readFightForm(); const ops = [{ type: 'set', path: `fights/${editId}`, data }];
+  const feat = $('#fFeatured').checked;
+  if (feat && settings.featured !== editId) ops.push({ type: 'set', path: 'meta/settings', data: { featured: editId }, merge: true });
+  if (!feat && settings.featured === editId) ops.push({ type: 'set', path: 'meta/settings', data: { featured: '' }, merge: true });
+  try { await api.commit(ops); if (feat) viewedId = null; toast('Luta salva!'); setTimeout(fillFightPicker, 300); }
   catch (e) { toast('Não salvou: ' + (e.code || e.message)); }
 });
-$('#aOpen').addEventListener('change', async () => {
-  try { await api.saveSettings({ ...readForm() }); toast($('#aOpen').checked ? 'Votação aberta.' : 'Votação encerrada.'); }
-  catch (e) { toast('Não salvou: ' + (e.code || e.message)); }
-});
-for (const [inp, id, max] of [['#pHappy', 'happy', 1000], ['#pXiu', 'xiu', 1000], ['#pBg', 'bg', 1600]]) {
+for (const [inp, side] of [['#pA', 'a'], ['#pB', 'b']]) {
   $(inp).addEventListener('change', async e => {
-    const file = e.target.files[0]; if (!file) return;
-    try { toast('Enviando foto…'); await api.savePhoto(id, await compress(file, max)); toast('Foto atualizada!'); }
+    const file = e.target.files[0]; if (!file || !editId) return;
+    try { toast('Enviando foto…'); await api.commit([{ type: 'set', path: `photos/${editId}_${side}`, data: { data: await compress(file) } }]); toast('Foto atualizada!'); }
     catch (err) { toast('Erro na foto: ' + (err.code || err.message)); }
     e.target.value = '';
   });
 }
-function renderAdminVotes(list) {
-  const ul = $('#adminVotes'); ul.replaceChildren();
-  if (!list.length) { const li = document.createElement('li'); li.textContent = 'Nenhum voto ainda.'; ul.append(li); return; }
-  for (const v of list) {
-    const li = document.createElement('li');
-    const s = document.createElement('span');
-    s.textContent = `${cleanName(v.name)} → ${settings[v.pick]?.name || v.pick}${v.manual ? ' (manual)' : ''}`;
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Apagar';
-    b.addEventListener('click', async () => {
-      if (!confirm(`Apagar o voto de "${cleanName(v.name)}"?`)) return;
-      try { await api.deleteVote(v); toast('Voto apagado.'); } catch (e) { toast('Erro: ' + (e.code || e.message)); }
-    });
-    li.append(s, b); ul.append(li);
-  }
-}
-for (const [btn, pick] of [['#mHappy', 'happy'], ['#mXiu', 'xiu']]) {
+$('#pBg').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try { toast('Enviando foto…'); await api.commit([{ type: 'set', path: 'photos/bg', data: { data: await compress(file, 1600) } }]); toast('Fundo atualizado!'); }
+  catch (err) { toast('Erro na foto: ' + (err.code || err.message)); }
+  e.target.value = '';
+});
+
+for (const [btn, side] of [['#mA', 'a'], ['#mB', 'b']]) {
   $(btn).addEventListener('click', async () => {
+    if (!editId) return;
     const name = cleanName($('#mName').value);
     const qty = Math.min(50, Math.max(1, parseInt($('#mQty').value, 10) || 1));
-    if (name.length < 1) { toast('Digite o nome de quem votou.'); $('#mName').focus(); return; }
+    if (!name) { toast('Digite o nome de quem votou.'); $('#mName').focus(); return; }
+    const ops = [];
+    for (let i = 0; i < qty; i++) ops.push({ type: 'set', path: `fights/${editId}/votes/m${api.newId()}`, data: { name, pick: side, manual: true, createdAt: NOW } });
+    ops.push({ type: 'update', path: `counts/${editId}`, data: { [side]: INC(qty) } });
     $(btn).disabled = true;
-    try {
-      await api.addManual(name, pick, qty);
-      toast(`${qty} voto${qty > 1 ? 's' : ''} no ${settings[pick].name} adicionado${qty > 1 ? 's' : ''}.`);
-      $('#mName').value = ''; $('#mQty').value = 1;
-    } catch (e) { toast('Erro: ' + (e.code || e.message)); }
+    try { await api.commit(ops); toast(`${qty} voto${qty > 1 ? 's' : ''} no ${fightById(editId)?.[side].name} adicionado${qty > 1 ? 's' : ''}.`); $('#mName').value = ''; $('#mQty').value = 1; }
+    catch (e) { toast('Erro: ' + (e.code || e.message)); }
     finally { $(btn).disabled = false; }
   });
 }
-$('#resetBtn').addEventListener('click', async () => {
-  const r = prompt('Isso apaga TODOS os votos. Para confirmar, digite ZERAR');
-  if (r !== 'ZERAR') return;
-  try { await api.resetAll(); toast('Votação zerada.'); } catch (e) { toast('Erro: ' + (e.code || e.message)); }
+
+function renderAdminVotes(list) {
+  const ul = $('#adminVotes'); ul.replaceChildren();
+  const f = fightById(editId); if (!f) return;
+  if (!list.length) { ul.append(el('li', '', 'Nenhum voto ainda.')); return; }
+  for (const v of list) {
+    const li = el('li');
+    li.append(el('span', '', `${cleanName(v.name)} → ${f[v.pick]?.name || v.pick}${v.manual ? ' (manual)' : ''}`));
+    const b = el('button', '', 'Apagar'); b.type = 'button';
+    b.addEventListener('click', async () => {
+      if (!confirm(`Apagar o voto de "${cleanName(v.name)}"?`)) return;
+      try { await api.commit([{ type: 'delete', path: `fights/${f.id}/votes/${v.id}` }, { type: 'update', path: `counts/${f.id}`, data: { [v.pick]: INC(-1) } }]); toast('Voto apagado.'); }
+      catch (e) { toast('Erro: ' + (e.code || e.message)); }
+    });
+    li.append(b); ul.append(li);
+  }
+}
+
+async function wipeVotes(fid) {
+  const votes = await api.getCol(`fights/${fid}/votes`);
+  return votes.map(v => ({ type: 'delete', path: `fights/${fid}/votes/${v.id}` }));
+}
+$('#resetFight').addEventListener('click', async () => {
+  const f = fightById(editId); if (!f) return;
+  if (prompt(`Isso apaga TODOS os votos de ${f.a.name} x ${f.b.name}. Para confirmar, digite ZERAR`) !== 'ZERAR') return;
+  try { await api.commit([...await wipeVotes(f.id), { type: 'set', path: `counts/${f.id}`, data: { a: 0, b: 0 } }]); toast('Votos zerados.'); }
+  catch (e) { toast('Erro: ' + (e.code || e.message)); }
 });
+$('#deleteFight').addEventListener('click', async () => {
+  const f = fightById(editId); if (!f) return;
+  if (prompt(`Isso apaga a luta ${f.a.name} x ${f.b.name}, com fotos e votos. Para confirmar, digite APAGAR`) !== 'APAGAR') return;
+  const ops = [...await wipeVotes(f.id),
+    { type: 'delete', path: `counts/${f.id}` }, { type: 'delete', path: `photos/${f.id}_a` }, { type: 'delete', path: `photos/${f.id}_b` },
+    { type: 'delete', path: `fights/${f.id}` }];
+  if (settings.featured === f.id) ops.push({ type: 'set', path: 'meta/settings', data: { featured: '' }, merge: true });
+  try { await api.commit(ops); editId = null; viewedId = null; toast('Luta apagada.'); setTimeout(() => { editId = fights[0]?.id || null; fillFightPicker(); fillFightForm(); }, 300); }
+  catch (e) { toast('Erro: ' + (e.code || e.message)); }
+});
+
+$('#saveBtn').addEventListener('click', async () => {
+  const t = (id, max) => $(id).value.trim().slice(0, max);
+  const data = { brandTitle: t('#aBrand', 40) || 'Rinha de Bagres', brandSub: t('#aBrandSub', 60), eyebrow: t('#aEyebrow', 80), title1: t('#aTitle1', 40), title2: t('#aTitle2', 40), description: t('#aDesc', 400) };
+  try { await api.commit([{ type: 'set', path: 'meta/settings', data, merge: true }]); toast('Textos salvos!'); }
+  catch (e) { toast('Não salvou: ' + (e.code || e.message)); }
+});
+
+/* --- migração: a luta Happy x Xiu antiga vira a primeira luta da lista --- */
+async function migrateLegacy() {
+  if (api.demo) return;
+  try {
+    const existing = await api.getCol('fights');
+    if (existing.length) return;
+    const s = await api.getDoc('meta/settings') || {};
+    const oc = await api.getDoc('meta/counts');
+    const id = 'main';
+    const ops = [{ type: 'set', path: `fights/${id}`, data: {
+      open: s.open !== false, winner: '', info: s.info || 'Data a definir', order: 1,
+      a: { name: s.happy?.name || 'Happy', nick: s.happy?.nick || '', stats: s.happy?.stats || '' },
+      b: { name: s.xiu?.name || 'Xiu', nick: s.xiu?.nick || '', stats: s.xiu?.stats || '' } } },
+      { type: 'set', path: 'meta/settings', data: { featured: id }, merge: true }];
+    const votes = await api.getCol('votes');
+    let a = 0, b = 0;
+    for (const v of votes) {
+      const pick = v.pick === 'happy' ? 'a' : v.pick === 'xiu' ? 'b' : null; if (!pick) continue;
+      pick === 'a' ? a++ : b++;
+      const data = { name: cleanName(v.name) || 'Anônimo', pick, createdAt: { __ts: v.createdAt || Date.now() } };
+      if (v.manual) data.manual = true;
+      ops.push({ type: 'set', path: `fights/${id}/votes/${v.id}`, data });
+    }
+    ops.push({ type: 'set', path: `counts/${id}`, data: { a, b } });
+    for (const [old, nw] of [['happy', 'a'], ['xiu', 'b']]) {
+      const p = await api.getDoc(`photos/${old}`);
+      if (p?.data) ops.push({ type: 'set', path: `photos/${id}_${nw}`, data: { data: p.data } });
+    }
+    await api.commit(ops);
+    toast(`Luta ${s.happy?.name || 'Happy'} x ${s.xiu?.name || 'Xiu'} migrada com ${a + b} votos.`);
+    if (oc && (oc.happy || 0) + (oc.xiu || 0) !== a + b) console.warn('Contagem antiga diferente da soma dos votos', oc, a, b);
+  } catch (e) { console.error(e); toast('Erro ao migrar a luta antiga: ' + (e.code || e.message)); }
+}
 
 /* --- iniciar --- */
 (async () => {
-  renderText(); renderCounts();
   try { api = FIREBASE_CONFIG ? await firebaseBackend(FIREBASE_CONFIG) : demoBackend(); }
   catch (e) { toast('Não consegui conectar ao banco. Usando modo de teste.'); api = demoBackend(); }
   $('#demoBar').hidden = !api.demo;
-  api.watchSettings(s => { settings = merge(s); renderText(); renderCounts(); });
-  api.watchCounts(c => { counts = c; renderCounts(); });
-  api.watchRecent(renderFeed);
-  api.watchPhotos(renderPhotos);
+  renderPage();
+  api.watchDoc('meta/settings', s => { settings = { ...DEFAULTS, ...(s || {}) }; renderPage(); if (!$('#drawer').hidden) fillFightPicker(); });
+  api.watchCol('fights', { orderBy: 'order' }, list => {
+    fights = list.map(f => ({ ...mergeFight(f), id: f.id }));
+    syncFightSubs(); renderPage();
+    if (!$('#drawer').hidden) { if (!fightById(editId)) editId = fights[0]?.id || null; fillFightPicker(); }
+  });
+  api.watchDoc('photos/bg', p => {
+    const bg = isPhoto(p?.data) ? `url("${p.data}")` : '';
+    $('#heroImage').style.backgroundImage = bg; $('#tBg').style.backgroundImage = bg;
+  });
+  let firstAdmin = true;
   api.onAuth(async ({ admin }) => {
     isAdmin = admin;
     $('#adminBtn').textContent = admin ? 'Abrir painel mestre' : 'Área do administrador';
-    try { myPick = await api.myVote(); } catch { myPick = null; }
-    renderButtons();
+    for (const id of Object.keys(myVotes)) delete myVotes[id];
+    for (const f of fights) loadMyVote(f.id);
+    if (admin && firstAdmin) { firstAdmin = false; await migrateLegacy(); if (!$('#loginModal').hidden || document.activeElement === $('#loginPass')) {} }
+    if (admin && $('#drawer').hidden && sessionStorage.getItem('fa_open_drawer') !== '0') { /* abre só quando pedir */ }
   });
+  // abrir o painel logo após o login
+  $('#loginForm').addEventListener('submit', () => setTimeout(() => isAdmin && openDrawer(), 1200));
 })();
 </script>
 </body>
