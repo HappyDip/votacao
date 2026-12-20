@@ -351,6 +351,14 @@ textarea.field{resize:vertical;min-height:110px;line-height:1.5}
 
   <button class="button" id="saveBtn" type="button">Salvar textos</button>
 
+  <h3>Adicionar votos manuais</h3>
+  <p class="small">Para quem votou fora do site (no Discord, por exemplo). O nome aparece na lista de últimos votos.</p>
+  <div class="row">
+    <div><label for="mName">Nome de quem votou</label><input class="field" id="mName" maxlength="24" placeholder="Ex.: Daniel"></div>
+    <div style="flex:0 0 96px"><label for="mQty">Quantidade</label><input class="field" id="mQty" type="number" min="1" max="50" value="1"></div>
+  </div>
+  <div class="row" style="margin-bottom:6px"><button class="button" id="mHappy" type="button">+ Happy</button><button class="button blue" id="mXiu" type="button">+ Xiu</button></div>
+
   <h3>Votos registrados</h3>
   <p class="small">Apague um voto se alguém usar nome ofensivo ou votar de brincadeira.</p>
   <ul class="admin-votes" id="adminVotes"></ul>
@@ -473,6 +481,7 @@ function demoBackend() {
     async saveSettings(s) { const d = load(); d.settings = s; save(d); },
     async savePhoto(id, data) { const d = load(); d.photos[id] = data; save(d); },
     async deleteVote(v) { const d = load(); d.votes = d.votes.filter(x => x.id !== v.id); save(d); },
+    async addManual(name, pick, qty) { const d = load(); for (let i = 0; i < qty; i++) d.votes.push({ id: 'm' + crypto.randomUUID(), name, pick, manual: true, createdAt: Date.now() }); save(d); },
     async resetAll() { const d = load(); d.votes = []; save(d); }
   };
 }
@@ -541,6 +550,12 @@ async function firebaseBackend(cfg) {
     async logout() { await A.signOut(auth); },
     async saveSettings(s) { await F.setDoc(settingsRef, s); },
     async savePhoto(id, data) { await F.setDoc(F.doc(db, 'photos', id), { data }); },
+    async addManual(name, pick, qty) {
+      const b = F.writeBatch(db);
+      for (let i = 0; i < qty; i++) b.set(F.doc(F.collection(db, 'votes')), { name, pick, manual: true, createdAt: F.serverTimestamp() });
+      b.update(countsRef, { [pick]: F.increment(qty) });
+      await b.commit();
+    },
     async deleteVote(v) {
       const b = F.writeBatch(db);
       b.delete(F.doc(db, 'votes', v.id));
@@ -582,6 +597,8 @@ function renderText() {
     });
     $(`.fighter.${f} .card`).setAttribute('aria-label', `Virar carta de ${settings[f].name}`);
   }
+  $('#mHappy').textContent = '+ Voto no ' + settings.happy.name;
+  $('#mXiu').textContent = '+ Voto no ' + settings.xiu.name;
   const open = settings.open !== false;
   $('#live').classList.toggle('closed', !open);
   $('#liveText').textContent = open ? 'VOTAÇÃO ABERTA' : 'VOTAÇÃO ENCERRADA';
@@ -747,7 +764,7 @@ function renderAdminVotes(list) {
   for (const v of list) {
     const li = document.createElement('li');
     const s = document.createElement('span');
-    s.textContent = `${cleanName(v.name)} → ${settings[v.pick]?.name || v.pick}`;
+    s.textContent = `${cleanName(v.name)} → ${settings[v.pick]?.name || v.pick}${v.manual ? ' (manual)' : ''}`;
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Apagar';
     b.addEventListener('click', async () => {
       if (!confirm(`Apagar o voto de "${cleanName(v.name)}"?`)) return;
@@ -755,6 +772,20 @@ function renderAdminVotes(list) {
     });
     li.append(s, b); ul.append(li);
   }
+}
+for (const [btn, pick] of [['#mHappy', 'happy'], ['#mXiu', 'xiu']]) {
+  $(btn).addEventListener('click', async () => {
+    const name = cleanName($('#mName').value);
+    const qty = Math.min(50, Math.max(1, parseInt($('#mQty').value, 10) || 1));
+    if (name.length < 1) { toast('Digite o nome de quem votou.'); $('#mName').focus(); return; }
+    $(btn).disabled = true;
+    try {
+      await api.addManual(name, pick, qty);
+      toast(`${qty} voto${qty > 1 ? 's' : ''} no ${settings[pick].name} adicionado${qty > 1 ? 's' : ''}.`);
+      $('#mName').value = ''; $('#mQty').value = 1;
+    } catch (e) { toast('Erro: ' + (e.code || e.message)); }
+    finally { $(btn).disabled = false; }
+  });
 }
 $('#resetBtn').addEventListener('click', async () => {
   const r = prompt('Isso apaga TODOS os votos. Para confirmar, digite ZERAR');
